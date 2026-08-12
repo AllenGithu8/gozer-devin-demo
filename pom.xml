@@ -15,9 +15,8 @@
   <packaging>takari-jar</packaging>
 
   <properties>
-    <!-- Checkstyle updated to 10.x - existing javadoc violations need fixing separately -->
-    <checkstyle.fail.on.violation>false</checkstyle.fail.on.violation>
-    <checkstyle.fail.on.error>false</checkstyle.fail.on.error>
+    <checkstyle.fail.on.violation>true</checkstyle.fail.on.violation>
+    <checkstyle.fail.on.error>true</checkstyle.fail.on.error>
     <junit.version>5.14.4</junit.version>
     <mockito.version>5.23.0</mockito.version>
     <slf4j.version>2.0.18</slf4j.version>
