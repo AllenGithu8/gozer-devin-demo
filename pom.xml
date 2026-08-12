@@ -18,14 +18,21 @@
     <!-- Checkstyle updated to 10.x - existing javadoc violations need fixing separately -->
     <checkstyle.fail.on.violation>false</checkstyle.fail.on.violation>
     <checkstyle.fail.on.error>false</checkstyle.fail.on.error>
-    <junit.version>5.10.1</junit.version>
-    <mockito.version>5.11.0</mockito.version>
-    <slf4j.version>2.0.12</slf4j.version>
-    <logback.version>1.5.3</logback.version>
+    <junit.version>5.14.4</junit.version>
+    <mockito.version>5.23.0</mockito.version>
+    <slf4j.version>2.0.18</slf4j.version>
+    <logback.version>1.5.38</logback.version>
     <apache.common.lang.version>3.14.0</apache.common.lang.version>
     <apache.common.collection.version>4.4</apache.common.collection.version>
     <spring.version>5.3.33</spring.version>
-    <maven.compiler.source>${takari.javaSourceVersion}</maven.compiler.source>
+    <java.version>21</java.version>
+    <takari.lifecycle.version>2.3.4</takari.lifecycle.version>
+    <takari.javaSourceVersion>${java.version}</takari.javaSourceVersion>
+    <maven.compiler.source>${java.version}</maven.compiler.source>
+    <maven.compiler.target>${java.version}</maven.compiler.target>
+    <maven.compiler.release>${java.version}</maven.compiler.release>
+    <!-- default so Surefire's @{argLine} still resolves when JaCoCo is skipped -->
+    <argLine></argLine>
     <maven.compiler.verbose>true</maven.compiler.verbose>
     <maven.compiler.showWarnings>true</maven.compiler.showWarnings>
   </properties>
@@ -89,12 +96,11 @@
   <build>
     <plugins>
       <!-- Takari lifecycle plugin configuration -->
-      <!-- Compiler args needed for future JUnit 5 migration -->
-      <!-- Eclipse ECJ (used by Takari) restricts access to internal JUnit 5 classes -->
-      <!-- The add-opens flag allows the compiler to access java.base modules -->
+      <!-- Eclipse ECJ (used by Takari) needs access to java.base internals on JDK 21 -->
       <plugin>
         <groupId>io.takari.maven.plugins</groupId>
         <artifactId>takari-lifecycle-plugin</artifactId>
+        <version>${takari.lifecycle.version}</version>
         <extensions>true</extensions>
         <configuration>
           <compilerId>jdt</compilerId>
@@ -134,6 +140,10 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.2.5</version>
+        <configuration>
+          <!-- Mockito attaches its ByteBuddy agent at runtime; JDK 21 warns unless allowed explicitly -->
+          <argLine>@{argLine} -XX:+EnableDynamicAgentLoading</argLine>
+        </configuration>
       </plugin>
       <!-- checkstyle -->
       <plugin>
