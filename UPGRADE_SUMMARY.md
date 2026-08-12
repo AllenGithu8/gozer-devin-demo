@@ -7,13 +7,14 @@ Using GitHub Copilot successfully updated the project to use Java 21 with modern
 
 ### Build & Testing Tools
 - **JaCoCo**: 0.8.2 → 0.8.12 (Java 21 compatibility fix)
-- **JUnit**: 4.13.2 → 5.10.1 (Junit 5 migration)
-- **Mockito**: 3.12.4 → 5.11.0 (major version upgrade)
+- **JUnit**: 4.13.2 → 5.14.4 (Junit 5 migration)
+- **Mockito**: 3.12.4 → 5.23.0 (major version upgrade)
+- **Takari lifecycle plugin**: 1.13.4 → 2.3.4 (ECJ build that supports source/target 21)
 
 ### Logging
-- **SLF4J API**: 1.7.32 → 2.0.12 (Java 21 performance improvements)
-- **Logback Classic**: 1.2.9 → 1.5.3 (CVE-2021-42550 fix)
-- **Logback Core**: 1.2.9 → 1.5.3 (CVE-2021-42550 fix)
+- **SLF4J API**: 1.7.32 → 2.0.18 (Java 21 performance improvements)
+- **Logback Classic**: 1.2.9 → 1.5.38 (CVE-2021-42550 fix)
+- **Logback Core**: 1.2.9 → 1.5.38 (CVE-2021-42550 fix)
 
 ### Framework & Utilities
 - **Spring Framework**: 5.3.13 → 5.3.33 (multiple CVE fixes including CVE-2023-20863, CVE-2023-20861)
@@ -27,8 +28,10 @@ Using GitHub Copilot successfully updated the project to use Java 21 with modern
 
 ### pom.xml
 1. Updated all dependency versions in the properties section
-2. Added explicit Checkstyle 10.12.7 dependency to plugin configuration for Java 21 compatibility
-3. Set `checkstyle.fail.on.violation=false` due to 157 pre-existing javadoc violations that require separate effort to fix
+2. Set the language level to Java 21 (`java.version`, `takari.javaSourceVersion`, `maven.compiler.source/target/release`); previously the build still emitted Java 8 bytecode
+3. Added explicit Checkstyle 10.12.7 dependency to plugin configuration for Java 21 compatibility
+4. Passed `-XX:+EnableDynamicAgentLoading` to Surefire so Mockito's ByteBuddy agent attaches without JDK 21 warnings
+5. Set `checkstyle.fail.on.violation=false` due to 157 pre-existing javadoc violations that require separate effort to fix
 
 ### Checkstyle Configuration (checkstyle.rules.xml)
 Updated for Checkstyle 9.x/10.x compatibility:
@@ -53,8 +56,8 @@ Updated for Checkstyle 9.x/10.x compatibility:
 ## Known Issues & Future Work
 1. **Checkstyle Violations**: 157 javadoc-related violations need to be addressed in a separate effort
 ~~2. **JUnit 5 Migration**: Attempted but blocked by Eclipse/Takari compiler access restrictions with JUnit 5 annotations~~
-3. **Deprecated API Usage**: Some test code uses deprecated Integer constructor (Java 9+)
-4. **Java Agent Warnings**: Dynamic agent loading warnings from Mockito/ByteBuddy (Java 21 feature)
+~~3. **Deprecated API Usage**: Some test code uses deprecated Integer constructor (Java 9+)~~ replaced with `Integer.valueOf` / `Character.valueOf`
+~~4. **Java Agent Warnings**: Dynamic agent loading warnings from Mockito/ByteBuddy (Java 21 feature)~~
 
 ## Testing
 All 412 existing tests pass with the updated dependencies:
