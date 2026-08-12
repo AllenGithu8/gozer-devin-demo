@@ -138,7 +138,7 @@ public final class StandardX12Parser implements X12Parser<StandardX12Document> {
      * to be registered w/ the parser
      * Note: if a transaction set type does not have a registered parser it is ignored
      *
-     * @param transactionParsers
+     * @param txParser
      * @return true if non-null and added, otherwise false
      */
     public boolean registerTransactionSetParser(TransactionSetParser txParser) {

@@ -35,7 +35,7 @@ public interface X12Parser<T extends X12Document> {
      * was not the one that was expected
      * @param expectedSegmentId
      * @param actualSegmentId
-     * @throws {@link X12ParserException}
+     * @throws X12ParserException always, describing the mismatch
      */
     default void handleUnexpectedSegment(String expectedSegmentId, String actualSegmentId) {
         throw X12ParsingUtil.handleUnexpectedSegment(expectedSegmentId, actualSegmentId);
